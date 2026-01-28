@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduGen - AI Worksheet Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            },
+            colors: {
+              primary: '#4F46E5', // Indigo 600
+              secondary: '#10B981', // Emerald 500
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      @media print {
+        @page {
+          margin: 0;
+          size: A4 portrait;
+        }
+        
+        body {
+          background-color: white;
+          -webkit-print-color-adjust: exact !important;
+          print-color-adjust: exact !important;
+        }
+
+        /* Reset main layout containers for full width */
+        #root, main, .a4-page-container {
+          width: 100% !important;
+          max-width: none !important;
+          margin: 0 !important;
+          padding: 0 !important;
+          box-shadow: none !important;
+          border: none !important;
+        }
+
+        /* Allow A4 container to handle its own padding/breaks */
+        .a4-page-container {
+          padding: 1.5cm !important;
+          page-break-after: always !important;
+          min-height: 29.7cm !important;
+          position: relative !important;
+        }
+
+        /* Hide UI elements */
+        .no-print, nav, aside, button, .sidebar-controls {
+          display: none !important;
+        }
+
+        /* Show print-only elements */
+        .print-only {
+          display: block !important;
+        }
+
+        /* Ensure Flexbox works for side-by-side layouts (like Draw & Explain) */
+        .md\:flex-row {
+          display: flex !important;
+          flex-direction: row !important;
+        }
+        .md\:w-1\/2 {
+          width: 50% !important;
+        }
+        
+        /* Break Utilities */
+        .break-inside-avoid {
+          page-break-inside: avoid !important;
+          break-inside: avoid !important;
+        }
+
+        /* Input Cleanups */
+        textarea {
+          display: none !important;
+        }
+      }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.563.0",
+    "@google/genai": "https://esm.sh/@google/genai@^1.38.0"
+  }
+}
+</script>
+</head>
+<body class="bg-slate-50 text-slate-900 h-full">
+    <div id="root"></div>
+</body>
+</html>

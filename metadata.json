@@ -1,0 +1,5 @@
+{
+  "name": "EduGen - Worksheet Generator",
+  "description": "A smart worksheet generator inspired by Diffit. Create, edit, and export educational materials for any grade level instantly using Gemini AI.",
+  "requestFramePermissions": []
+}
